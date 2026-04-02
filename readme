@@ -1,0 +1,159 @@
+Event Manager est une application web permettant de planifier les jeux de soiree en offrant aux utilisateurs la posibiliter de planifier l'heure, la date , le lieu de chacune de leurs rencontres,de voter pour les jeux qu'ils pourraient effectuer durant la soiree et bien d'autre. 
+
+
+les phases de realisation de Event Manager sont:
+
+
+PHASE 1: configuration du backend et setup
+
+1 INITIALISATION DU BACKEND
+- creer un projet node.JS avec Express
+-installer les dependances
+- configurer la connexion a postgreSQL(CREATION D'UNE BASE DE DONNEES ET D'UN USER)
+
+****NB: EXECUTER LES COMMANDES : -npm install
+                              -npm run init-db POUR GENERER AUTOMATIQUEMENT LES TABLES ET LES DROITS 
+                              -npm run dev ou npm start
+-mettre en place la structure des dossiers(controllers,services,models,routes,middlware)
+
+2 INITIALISATION DU FRONTEND
+-creer le projet React 
+****NB: CREER LE FICHIER .env et y mettre l'instruction: VITE_API_URL=http://localhost:3000/api
+
+-configurer le routage(react router)
+-mettre en place un systeme de gestion d'etat
+
+
+PHASE 2 AUTHENTIFICATION
+
+1 BACKend-AUTH
+-• Endpoint POST /api/auth/register (hachage du mot de passe avec bcrypt)
+• Endpoint POST /api/auth/login (génération access token + refresh token)
+• Endpoint POST /api/auth/refresh-token
+• Endpoint POST /api/auth/logout
+• Middleware d'authentification JWT
+
+2. FRONTEND - AUTH
+• Pages d'inscription/connexion avec validation
+• Stockage des tokens (localStorage ou
+cookies HttpOnly)
+• Intercepteurs Axios pour ajouter le token aux requêtes
+• Gestion de la session (redirection si non authentifié)
+
+
+PHASE 3 GESTION DES EVENEMENTS 
+
+1 BACKEND-EVENTS
+• CRUD complet pour les événements
+• Endpoint GET / api/events (liste des événements à venir)
+• Endpoint GET /api/events/:id (détail)
+• Endpoint POST /api/events (création)
+• Endpoint PUT /api/events/:id (modification)
+• Endpoint DELETE /api/events/:id (suppression)
+• Endpoint POST /api/events/:id/ confirm (confirmation par l'organisateur)
+
+2 FRONTEND EVENTS
+• Page accueil avec liste des événements à venir
+• Formulaire de création d'événement (validation)
+• Page détail événement
+• Système de confirmation (bouton visible uniquement pour l'organisateur)
+
+
+PHASE 4 PARTICIPATIONS
+
+1 BACKEND PARTICIPATIONS
+• Endpoint POST /api/events/:id/ participate
+• Endpoint DELETE /api/events/:id/ participate
+• Vérification de la limite de participants
+
+2. FRONTEND - DASHBOARD
+• Tableau de bord avec :
+• Événements organisés
+• Événements où l'utilisateur participe
+• Indication de la limite et du nombre de participants
+
+
+
+PHASE 5 : SYSTÈME DE JEUX ET VOTES
+
+1. BACKEND - GAMES & VOTES
+• Endpoint POST /api/
+events/:eventId/games (proposer un jeu)
+• Endpoint GET /api/
+events/:eventId/games (liste des jeux)
+• Endpoint POST /api/
+events/:eventId/games/:gameId/ vote (voter)
+• Endpoint DELETE /api/
+events/:eventId/games/:gameId/ vote (retirer vote)
+• Endpoint GET /api/
+events/:eventId/games/winner (jeu gagnant si événement confirmé)
+
+
+2. FRONTEND - VOTING SYSTEM
+• Affichage des jeux avec nombre de votes
+• Bouton voter/retirer son vote (état dynamique)
+• Affichage du jeu gagnant quand
+événement confirmé
+
+
+PHASE 6 UX/UI ET FINALISATION
+
+1 VALIDATION DES FORMULAIRES
+• Validation côté client (React Hook
+Form/VeeValidate)
+• Messages d'erreur explicites
+• Validation côté serveur avec express-validator/class-validator
+
+2. FEEDBACK UTILISATEUR
+• Indicateurs de chargement (spinners,
+skeletons)
+• Notifications (toasts) pour les actions réussies/erreurs
+• Messages d'erreur clairs
+
+3. RESPONSIVE DESIGN
+• Utilisation de CSS Grid Flexbox
+• Media queries
+• Framework CSS optionnel (Tailwind,
+Bootstrap, Material-Ul)
+ 
+
+4. SÉCURITÉ
+• Validation des entrées
+• Protection contre les attaques XSS et
+CSRF
+• Variables d'environnement pour les secrets
+• Rate limiting sur les endpoints critiques
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
