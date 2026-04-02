@@ -1,7 +1,60 @@
 Event Manager est une application web permettant de planifier les jeux de soiree en offrant aux utilisateurs la posibiliter de planifier l'heure, la date , le lieu de chacune de leurs rencontres,de voter pour les jeux qu'ils pourraient effectuer durant la soiree et bien d'autre. 
 
 
-les phases de realisation de Event Manager sont:
+## Fonctionnalités
+
+### Backend (API REST)
+- ✅ Authentification JWT
+- ✅ CRUD événements
+- ✅ Système de participation
+- ✅ Proposition et vote de jeux
+- ✅ Base de données PostgreSQL
+
+### Frontend 
+- ✅ Inscription / Connexion
+- ✅ Tableau de bord personnalisé
+- ✅ Création d'événements
+- ✅ Système de vote interactif
+- ✅ Design responsive et moderne
+
+## 🛠 Technologies Utilisées
+
+**Backend:**
+- Node.js / Express.js
+- PostgreSQL
+- JWT pour l'authentification
+- Bcrypt pour le hachage
+
+**Frontend:**
+- React.js
+- Material-UI
+
+## 📦 Installation
+
+### Prérequis
+- Node.js (v18+)
+- PostgreSQL (v14+)
+
+### Backend
+\`\`\`bash
+cd event-app-backend
+npm install
+npm run init-db
+npm run dev
+\`\`\`
+
+### Frontend
+\`\`\`bash
+cd event-app-frontend
+npm install
+npm run dev
+\`\`\`
+
+
+
+
+
+##### les phases de realisation de Event Manager sont:
 
 
 PHASE 1: configuration du backend et setup
@@ -10,18 +63,12 @@ PHASE 1: configuration du backend et setup
 - creer un projet node.JS avec Express
 -installer les dependances
 - configurer la connexion a postgreSQL(CREATION D'UNE BASE DE DONNEES ET D'UN USER)
-
-****NB: EXECUTER LES COMMANDES : -npm install
-                              -npm run init-db POUR GENERER AUTOMATIQUEMENT LES TABLES ET LES DROITS 
-                              -npm run dev ou npm start
 -mettre en place la structure des dossiers(controllers,services,models,routes,middlware)
 
 2 INITIALISATION DU FRONTEND
 -creer le projet React 
 ****NB: CREER LE FICHIER .env et y mettre l'instruction: VITE_API_URL=http://localhost:3000/api
 
--configurer le routage(react router)
--mettre en place un systeme de gestion d'etat
 
 
 PHASE 2 AUTHENTIFICATION
@@ -118,11 +165,13 @@ Bootstrap, Material-Ul)
  
 
 4. SÉCURITÉ
-• Validation des entrées
-• Protection contre les attaques XSS et
-CSRF
-• Variables d'environnement pour les secrets
-• Rate limiting sur les endpoints critiques
+
+## 👩🏽‍💻Auteur
+Votre Nom - [GitHub](https://github.com/gloria0602)
+
+## 📅 Projet réalisé pour
+Stage en développement web - Temi services
+
 
 
 
